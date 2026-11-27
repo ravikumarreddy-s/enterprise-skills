@@ -1,0 +1,41 @@
+{
+  "SchemaVersion": 2,
+  "ArtifactName": "demo",
+  "ArtifactType": "filesystem",
+  "Trivy": { "Version": "0.57.0" },
+  "Results": [
+    {
+      "Target": "app/gradle.lockfile",
+      "Class": "lang-pkgs",
+      "Type": "gradle",
+      "Vulnerabilities": [
+        {
+          "VulnerabilityID": "CVE-2022-1471",
+          "PkgName": "org.yaml:snakeyaml",
+          "InstalledVersion": "1.33",
+          "FixedVersion": "2.0",
+          "Severity": "HIGH",
+          "Title": "SnakeYaml Constructor Deserialization Remote Code Execution",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2022-1471",
+          "CVSS": { "nvd": { "V3Score": 9.8 }, "ghsa": { "V3Score": 8.3 } }
+        },
+        {
+          "VulnerabilityID": "CVE-2024-38816",
+          "PkgName": "org.springframework:spring-webmvc",
+          "InstalledVersion": "6.1.5",
+          "FixedVersion": "5.3.40, 6.0.24, 6.1.13",
+          "Severity": "HIGH",
+          "Title": "Path traversal vulnerability in functional web frameworks"
+        },
+        {
+          "VulnerabilityID": "CVE-2023-6378",
+          "PkgName": "ch.qos.logback:logback-classic",
+          "InstalledVersion": "1.4.11",
+          "FixedVersion": "1.3.12, 1.4.12",
+          "Severity": "medium"
+        }
+      ]
+    },
+    { "Target": "lib/gradle.lockfile", "Class": "lang-pkgs", "Type": "gradle" }
+  ]
+}

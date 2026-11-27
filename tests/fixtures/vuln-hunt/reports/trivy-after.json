@@ -1,0 +1,25 @@
+{
+  "SchemaVersion": 2,
+  "ArtifactName": "demo",
+  "Results": [
+    {
+      "Target": "app/gradle.lockfile",
+      "Vulnerabilities": [
+        {
+          "VulnerabilityID": "CVE-2023-6378",
+          "PkgName": "ch.qos.logback:logback-classic",
+          "InstalledVersion": "1.4.11",
+          "FixedVersion": "1.3.12, 1.4.12",
+          "Severity": "MEDIUM"
+        },
+        {
+          "VulnerabilityID": "CVE-2025-0001",
+          "PkgName": "org.example:newdep",
+          "InstalledVersion": "2.0.0",
+          "FixedVersion": "",
+          "Severity": "LOW"
+        }
+      ]
+    }
+  ]
+}

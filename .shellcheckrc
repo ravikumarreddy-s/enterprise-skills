@@ -1,0 +1,3 @@
+# Test suites and libraries are sourced via computed paths.
+external-sources=true
+disable=SC1090,SC1091

@@ -1,0 +1,73 @@
+name: validate
+
+on:
+  push:
+    branches: [main]
+    tags: ['v*']
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: validate-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  lint:
+    name: shellcheck
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
+        with:
+          persist-credentials: false
+      - name: shellcheck
+        run: |
+          shellcheck --version
+          git ls-files '*.sh' | xargs shellcheck --external-sources --severity=warning
+      - name: entry points are executable
+        run: |
+          for f in install.sh update.sh uninstall.sh tests/run-tests.sh skills/*/scripts/[!_]*.sh; do
+            test -x "$f" || { echo "::error file=$f::not executable"; exit 1; }
+          done
+      - name: VERSION matches CHANGELOG
+        run: |
+          v=$(cat VERSION)
+          grep -q "^## \[$v\]" CHANGELOG.md || { echo "::error::CHANGELOG.md has no entry for $v"; exit 1; }
+      - name: tag matches VERSION
+        if: startsWith(github.ref, 'refs/tags/v')
+        run: test "v$(cat VERSION)" = "${GITHUB_REF_NAME}"
+
+  test:
+    name: tests (${{ matrix.os }})
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
+        with:
+          persist-credentials: false
+      - name: tool versions
+        run: |
+          bash --version | head -n 1
+          git --version
+          jq --version
+      - name: tests (default bash)
+        run: bash tests/run-tests.sh
+      - name: tests (macOS system bash 3.2)
+        if: runner.os == 'macOS'
+        run: /bin/bash tests/run-tests.sh
+      - name: smoke test against the real repository skills
+        run: |
+          export HOME="$(mktemp -d)"
+          ./install.sh --list
+          ./install.sh --dry-run --all
+          ./install.sh --all
+          ./install.sh --status
+          ./install.sh --all            # idempotent
+          ./update.sh --all
+          ./uninstall.sh --all
+          test -z "$(ls -A "$HOME/.claude/skills")"

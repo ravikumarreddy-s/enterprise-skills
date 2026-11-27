@@ -1,0 +1,11 @@
+# OS / editor
+.DS_Store
+*.swp
+.idea/
+.vscode/
+
+# vuln-hunt working files when testing against sample projects
+.vuln-hunt/
+
+# Local Claude Code settings
+.claude/settings.local.json

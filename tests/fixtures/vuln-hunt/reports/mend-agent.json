@@ -1,0 +1,14 @@
+{
+  "libraries": [
+    {
+      "groupId": "com.fasterxml.jackson.core",
+      "artifactId": "jackson-databind",
+      "version": "2.13.2",
+      "filename": "jackson-databind-2.13.2.jar",
+      "vulnerabilities": [
+        { "name": "CVE-2022-42003", "severity": "high", "score": 7.5, "topFix": { "fixResolution": "Upgrade to version 2.13.4.2" } }
+      ]
+    },
+    { "groupId": "org.slf4j", "artifactId": "slf4j-api", "version": "2.0.9", "vulnerabilities": [] }
+  ]
+}

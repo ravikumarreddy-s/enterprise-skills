@@ -1,0 +1,20 @@
+{
+  "components": [
+    {
+      "packageUrl": "pkg:maven/org.yaml/snakeyaml@1.30?type=jar",
+      "displayName": "org.yaml : snakeyaml : 1.30",
+      "violations": [
+        {
+          "policyName": "Security-High",
+          "policyThreatLevel": 9,
+          "constraints": [ { "conditions": [ { "conditionSummary": "Security Vulnerability Severity >= 7", "conditionReason": "Found security vulnerability CVE-2022-1471 with severity >= 7 (severity = 9.8)" } ] } ]
+        },
+        {
+          "policyName": "License",
+          "policyThreatLevel": 5,
+          "constraints": [ { "conditions": [ { "conditionReason": "Found license Apache-2.0" } ] } ]
+        }
+      ]
+    }
+  ]
+}

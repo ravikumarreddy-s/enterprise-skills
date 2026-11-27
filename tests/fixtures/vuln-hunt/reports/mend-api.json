@@ -1,0 +1,16 @@
+{
+  "vulnerabilities": [
+    {
+      "name": "CVE-2021-44228",
+      "type": "CVE",
+      "severity": "high",
+      "score": "10.0",
+      "cvss3_severity": "high",
+      "cvss3_score": "10.0",
+      "description": "Apache Log4j2 JNDI features do not protect against attacker controlled LDAP",
+      "url": "https://www.mend.io/vulnerability-database/CVE-2021-44228",
+      "library": { "groupId": "org.apache.logging.log4j", "artifactId": "log4j-core", "version": "2.14.1", "filename": "log4j-core-2.14.1.jar" },
+      "topFix": { "fixResolution": "Upgrade to version org.apache.logging.log4j:log4j-core:2.15.0" }
+    }
+  ]
+}

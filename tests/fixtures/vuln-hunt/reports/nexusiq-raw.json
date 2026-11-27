@@ -1,0 +1,18 @@
+{
+  "components": [
+    {
+      "packageUrl": "pkg:maven/org.apache.commons/commons-text@1.9?type=jar",
+      "displayName": "org.apache.commons : commons-text : 1.9",
+      "componentIdentifier": { "format": "maven", "coordinates": { "groupId": "org.apache.commons", "artifactId": "commons-text", "version": "1.9" } },
+      "securityData": {
+        "securityIssues": [
+          { "source": "cve", "reference": "CVE-2022-42889", "severity": 9.8, "status": "Open", "url": "https://ossindex.sonatype.org/vulnerability/CVE-2022-42889", "threatCategory": "critical" }
+        ]
+      }
+    },
+    {
+      "packageUrl": "pkg:maven/com.google.guava/guava@31.0-jre?type=jar",
+      "securityData": { "securityIssues": [ { "source": "cve", "reference": "CVE-2023-2976", "severity": 7.1 } ] }
+    }
+  ]
+}
