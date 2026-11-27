@@ -5,6 +5,7 @@
 test_repository_skills_are_valid() {
   local name rc=0
   (
+    # shellcheck disable=SC2034  # read by lib/common.sh
     ES_REPO_ROOT="$ROOT_DIR"
     # shellcheck source=../lib/common.sh
     . "$ROOT_DIR/lib/common.sh"

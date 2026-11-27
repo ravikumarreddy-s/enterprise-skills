@@ -104,7 +104,7 @@ _assert_failed_update_rolled_back() {  # fail-point
   assert_contains "$OUT" "rolling back"
   assert_eq "$(tree_sum "$SKILLS/alpha")" "$t" "installed skill not restored"
   assert_eq "$(cksum < "$MANIFEST")" "$m" "manifest not restored"
-  assert_eq "$(ls -A "$SKILLS" | grep -c '^\.es-staging' || true)" "0" "staging left behind"
+  assert_eq "$(find "$SKILLS" -maxdepth 1 -name '.es-staging*' | wc -l | tr -d ' ')" "0" "staging left behind"
   assert_missing "$STATE/.lock"
 }
 
